@@ -22,7 +22,7 @@ mod input;
 mod install;
 mod keys;
 mod layer;
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", windows))]
 mod loader;
 mod runtime;
 
