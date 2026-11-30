@@ -43,7 +43,7 @@ use crate::{Backend, Error, PageWidget, WebViewEvent, WebViewSource};
 use context::Context;
 use handlers::MenuItem;
 
-pub use install::CefStatus;
+pub use install::CefInstallStatus;
 #[cfg(feature = "cef-download")]
 pub use runtime::install;
 pub use runtime::{CefInitOptions, CefProcess, init, run_subprocess, shutdown, status};
