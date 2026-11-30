@@ -22,8 +22,6 @@ mod input;
 mod install;
 mod keys;
 mod layer;
-#[cfg(any(target_os = "linux", windows))]
-mod loader;
 mod runtime;
 
 use std::sync::Arc;

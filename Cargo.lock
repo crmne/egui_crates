@@ -811,8 +811,7 @@ dependencies = [
 [[package]]
 name = "cef"
 version = "156.7.0+156.0.31"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "292ba28510070fe38679adb866cb0dc2f8b5ccced8fd29e56e561ccda98b8cfb"
+source = "git+https://github.com/lucasmerlin/cef-rs.git?branch=load-library-156.7#09b6b74c1c1e686ede516ab64631d53293e34240"
 dependencies = [
  "cef-dll-sys",
  "libloading 0.9.0",
@@ -823,13 +822,13 @@ dependencies = [
 [[package]]
 name = "cef-dll-sys"
 version = "156.7.0+156.0.31"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bdb47aa0db7e12990e90e37f5295ca7ec54446b35142ee8399442b53b9014f56"
+source = "git+https://github.com/lucasmerlin/cef-rs.git?branch=load-library-156.7#09b6b74c1c1e686ede516ab64631d53293e34240"
 dependencies = [
  "anyhow",
  "cc",
  "cmake",
  "download-cef",
+ "libloading 0.9.0",
  "serde_json",
 ]
 
@@ -1311,8 +1310,7 @@ checksum = "75b325c5dbd37f80359721ad39aca5a29fb04c89279657cffdda8736d0c0b9d2"
 [[package]]
 name = "download-cef"
 version = "3.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "734444ee6a26f89cc9f883e9de0ced6b2afef7d4c561d7c949aeb13119f8f98d"
+source = "git+https://github.com/lucasmerlin/cef-rs.git?branch=load-library-156.7#09b6b74c1c1e686ede516ab64631d53293e34240"
 dependencies = [
  "bzip2",
  "clap",
@@ -1752,7 +1750,6 @@ dependencies = [
  "egui 0.37.0",
  "env_logger",
  "js-sys",
- "libloading 0.9.0",
  "log",
  "sha1_smol",
  "tar",
@@ -5086,7 +5083,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.3",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix 1.1.6",
  "windows-sys 0.61.2",

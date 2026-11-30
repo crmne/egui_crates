@@ -290,10 +290,25 @@ fn load_library(options: &CefInitOptions) -> Result<&'static Path, StartError> {
     let dir = install::find(options, &exe).map_err(StartError::NotInstalled)?;
     cfg_select! {
         target_os = "macos" => { load_framework(&dir)?; }
-        _ => { super::loader::load(&dir)?; }
+        _ => { load_shared_library(&dir)?; }
     }
     _ = cef::api_hash(sys::CEF_API_VERSION_LAST, 0);
     Ok(CEF_DIR.get_or_init(|| dir))
+}
+
+/// Loads `libcef.so` or `libcef.dll` from `dir`.
+///
+/// The `cef` crate's `load-library` feature keeps the app from linking to it, so the app starts
+/// without CEF. The library stays loaded until the process exits.
+#[cfg(not(target_os = "macos"))]
+fn load_shared_library(dir: &Path) -> Result<(), String> {
+    let path = dir.join(install::LIBRARY);
+    // SAFETY: loading a library runs its start-up code. We trust the CEF library that the app
+    // points us at as much as one linked at build time.
+    #[expect(unsafe_code)]
+    let loaded = unsafe { sys::load_library(&path) };
+    // The error names the file and gives the system's reason.
+    loaded.map_err(|err| err.to_string())
 }
 
 /// Loads the CEF framework on macOS from `dir`.
